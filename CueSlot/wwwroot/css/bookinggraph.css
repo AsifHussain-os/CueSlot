@@ -1,0 +1,286 @@
+﻿.booking-container {
+    width: 100%;
+    font-family: initial, Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    padding-bottom: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+    .header h3 {
+        white-space: nowrap;
+        font-size: 22px;
+        text-align: center;
+        color: #D91C45;
+    }
+
+.legend {
+    margin-top: 10px;
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+.chart-container {
+    display: flex;
+    width: 100%;
+    background: black;
+    border-radius: 15px;
+    padding: 5px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow-x: hidden;
+}
+
+/* Y AXIS */
+.y-axis {
+    display: flex;
+    flex-direction: column;
+    width: 60px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    margin-right: 5px;
+}
+
+.y-axis-label {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    background: #292929;
+    border-radius: 8px;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    margin-bottom: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius:40px;
+}
+
+.hour-label {
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85em;
+    font-weight: 500;
+    background: #292929;
+    border-right: 2px solid rgba(255, 255, 255, 0.3);
+    border-left: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 40px;
+    margin-bottom: 2px;
+}
+
+/* CHART AREA */
+.chart-area {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    background: #000000;
+}
+
+.chart-content {
+    width: 100%;
+    position: relative;
+}
+
+/* X AXIS (T1-T4) */
+.x-axis-labels {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) 2px;
+    gap: 5px;
+    margin-bottom: 5px;
+    margin-left: 5px;
+}
+
+.table-label {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.85em;
+    background: #292929;
+    border-radius: 6px;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius:40px;
+}
+
+.bars-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) 2px;
+   /* height: 600px;*/
+    margin-top: 5px;
+    position: relative;
+    border-radius: 16px;
+}
+
+.table-column {
+    display: grid;
+    grid-template-rows: repeat(24, 25px); 
+    gap: 2px;
+    position: relative;
+}
+
+.booking-bar {
+    width: 85%;
+    margin: 0 auto;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    height: 95%; /* fill the grid row  95 just to show space between boxes*/
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 8px;
+}
+
+    /* White bars */
+    .booking-bar.hour-slot {
+        background: #ffffff;
+        border: 1px solid rgba(0,0,0,0.1);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+     .booking-bar.booked {
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+     /* .booking-bar.hour-slot:hover {
+        background: #f0f0f0;
+        transform: translateY(-1px);
+        box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }*/
+
+         .booking-bar.booked:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            filter: brightness(1.1);
+        }
+
+    .booking-bar:active {
+        transform: translateY(0);
+    }
+
+/* popup */
+.popup {
+    position: relative;
+    background: #3a3a3a;
+    color: #fff;
+    padding: 40px 15px 15px 15px;
+    width: 85%; /* screen width */
+    max-width: 400px; 
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    font-family: initial, sans-serif;
+    margin: 0 auto; 
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+    .popup-header h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+.status {
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-left: 10px;
+    font-family: Inter;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 100%;
+    text-align: right;
+}
+
+    .status.occupied {
+        background-color: #E43636;
+    }
+
+    .status.available {
+        background-color: #0BC405;
+    }
+
+.close-btn {
+    position: absolute;
+    top: 15px; 
+    right: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    line-height: 0;
+}
+
+
+    .close-btn img {
+        width: 18px;
+        height: 18px;
+        display: block;
+    }
+
+.popup-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 6px 0;
+}
+
+    .popup-row span:first-child {
+        color: #ccc;
+    }
+
+/* Book Now Button - only shows when available */
+.book-now-btn {
+    width: 247px;
+    height: 31px;
+    background: #E43636;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-family: Inter;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 100%;
+    text-align: center;
+    cursor: pointer;
+    margin: 15px auto 5px auto;
+    display: block;
+}

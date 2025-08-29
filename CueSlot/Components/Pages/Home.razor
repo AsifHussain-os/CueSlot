@@ -1,0 +1,215 @@
+﻿@page "/Home"
+@inject IJSRuntime JSRuntime
+@inject CueSlot.Services.BookingService BookingService
+@inject CueSlot.Services.BarColorService ColorService
+@inject NavigationManager Navigation
+@using CueSlot.Helpers
+@* @implements IDisposable *@
+@* @using CueSlot.Components.Navbar *@
+@using CueSlot.Components.Popup
+
+@* <BottomNavbar /> *@
+
+<!-- Popup Component -->
+<BookingPopup IsVisible="@showPopup"
+              TableNumber="@selectedTableNumber"
+              TableName="@selectedTableName"
+              IsBooked="@selectedSlotIsBooked"
+              BookedBy="@selectedBookedBy"
+              StartTime="@selectedStartTime"
+              EndTime="@selectedEndTime"
+              CreditsPerHour="@selectedCreditsPerHour"
+              OnClose="@ClosePopup"
+              OnBookNow="@HandleBookNow" />
+
+<div class="booking-container">
+    @* <div class="header">
+        <h3>🦯FairFax Snooker Academy🦯</h3>
+        <div class="legend">
+            📊 Live Booking Status 📊
+        </div>
+        <div class="legend">
+            @deviceTime
+        </div>
+    </div> *@
+
+    <!-- Chart -->
+    <div class="chart-container">
+        <!-- Y Axis -->
+        <div class="y-axis">
+            <div class="y-axis-label">Hours</div>
+            @for (int hour = 0; hour <= 23; hour++)
+            {
+                <div class="hour-label">@($"{hour:00}:00")</div>
+            }
+        </div>
+
+        <!-- Chart Area -->
+        <div class="chart-area">
+            <div class="chart-content">
+                <!-- X Axis Labels -->
+                <div class="x-axis-labels">
+                    @foreach (var label in fixedTables)
+                    {
+                        <div class="table-label">@label</div>
+                    }
+                </div>
+
+                <!-- Booking Bars -->
+                <div class="bars-container">
+                    @for (int tableIndex = 0; tableIndex < 4; tableIndex++)
+                    {
+                        <div class="table-column">
+                            @{
+                                var tableBookings = TableBookings.FirstOrDefault(t => t.TableNumber == (tableIndex + 1));
+                            }
+
+                            <!-- Show individual hour slots for each hour (0-23) -->
+                            @for (int hour = 0; hour < 24; hour++)
+                            {
+                                var topPosition = hour * HourHeight + 8;
+                                var isBooked = false;
+                                var bookingColor = "#ffffff"; // Default white
+                                var currentBooking = (CueSlot.Models.Booking?)null;
+
+                                @if (tableBookings != null)
+                                {
+                                    // Check if this specific hour is booked
+                                    var booking = tableBookings.Bookings.FirstOrDefault(b => hour >= b.StartHour && hour < b.EndHour);
+                                    if (booking != null)
+                                    {
+                                        isBooked = true;
+                                        currentBooking = booking;
+                                        bookingColor = ColorService.GetColor(tableBookings.TableNumber, booking.Id);
+                                    }
+                                }
+
+                                var currentTableIndex = tableIndex;
+                                var currentHour = hour;
+                                var currentIsBooked = isBooked;
+                                var currentBookingRef = currentBooking;
+
+                                <div class="booking-bar @(isBooked ? "booked" : "hour-slot")"
+                                     style="background: @bookingColor; cursor: pointer;"
+                                     data-table="@(tableIndex + 1)"
+                                     data-hour="@hour"
+                                     @onclick="@(() => HandleSlotClick(currentTableIndex + 1, currentHour, currentIsBooked, currentBookingRef))">
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<CueSlot.Models.TableBooking> TableBookings = new();
+    private const int HourHeight = 25;
+    private const int HeaderHeight = 45;
+    private int TotalBookings;
+    private int TotalHours;
+    private string? deviceTime;
+    // private System.Threading.Timer? timer;
+    // Popup related properties
+    private bool showPopup = false;
+    private int selectedTableNumber = 1;
+    private string selectedTableName = "Riley";
+    private bool selectedSlotIsBooked = false;
+    private string selectedBookedBy = "";
+    private string selectedStartTime = "";
+    private string selectedEndTime = "";
+    private int selectedCreditsPerHour = 300;
+
+    private readonly string[] fixedTables = { "T1", "T2", "T3", "T4" };
+    private readonly string[] tableNames = { "Riley", "Phoenix", "Champion", "Master" }; // Add your table names
+
+    protected override async Task OnInitializedAsync()
+    {
+        // 1. Setup the live device time
+        // deviceTime = TimeHelper.GetLocalDeviceTime();
+
+        // timer = new System.Threading.Timer(_ =>
+        // {
+        //     deviceTime = TimeHelper.GetLocalDeviceTime();
+        //     InvokeAsync(StateHasChanged);
+        // }, null, TimeSpan.Zero, TimeSpan.FromMinutes(1));
+
+        // 2. Load bookings
+        TableBookings = await BookingService.GetBookingsAsync();
+
+        TotalBookings = BookingService.CalculateTotalBookings(TableBookings);
+        TotalHours = BookingService.CalculateTotalHours(TableBookings);
+
+        var existingTables = TableBookings.Select(t => t.TableNumber).ToHashSet();
+        for (int i = 1; i <= 4; i++)
+        {
+            if (!existingTables.Contains(i))
+            {
+                TableBookings.Add(new CueSlot.Models.TableBooking
+                {
+                    TableNumber = i,
+                    Bookings = new List<CueSlot.Models.Booking>()
+                });
+            }
+        }
+
+        TableBookings = TableBookings.OrderBy(t => t.TableNumber).Take(4).ToList();
+
+        foreach (var table in TableBookings)
+        {
+            foreach (var booking in table.Bookings)
+            {
+                booking.StartHour = Math.Max(0, Math.Min(23, booking.StartHour));
+                booking.EndHour = Math.Max(booking.StartHour + 1, Math.Min(24, booking.EndHour));
+            }
+        }
+    }
+
+    private void HandleSlotClick(int tableNumber, int hour, bool isBooked, CueSlot.Models.Booking? booking)
+    {
+        selectedTableNumber = tableNumber;
+        selectedTableName = tableNames[tableNumber - 1]; // Get table name from array
+        selectedSlotIsBooked = isBooked;
+
+        if (isBooked && booking != null)
+        {
+            // Booked slot - show booking details
+            selectedBookedBy = booking.CustomerName ?? "Unknown User";
+            selectedStartTime = $"{booking.StartHour:00}:00";
+            selectedEndTime = $"{booking.EndHour:00}:00";
+            selectedCreditsPerHour = booking.CreditsPerHour ?? 300;
+        }
+        else
+        {
+            // Available slot - show available time
+            selectedBookedBy = "";
+            selectedStartTime = $"{hour:00}:00";
+            selectedEndTime = $"{(hour + 1):00}:00";
+            selectedCreditsPerHour = 300; // Default credits
+        }
+
+        showPopup = true;
+        StateHasChanged();
+    }
+
+    private void ClosePopup()
+    {
+        showPopup = false;
+        StateHasChanged();
+    }
+
+    private void HandleBookNow()
+    {
+        // Navigate to booking page with parameters
+        // var queryParams = $"?table={selectedTableNumber}&hour={selectedStartTime}";
+        // Navigation.NavigateTo($"/booking{queryParams}");
+         ClosePopup();
+    }
+
+    // public void Dispose()
+    // {
+    //     timer?.Dispose();
+    // }
+}

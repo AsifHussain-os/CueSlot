@@ -1,0 +1,83 @@
+﻿@page "/"
+@using Microsoft.AspNetCore.Components.Forms
+@inject IJSRuntime JSRuntime
+@inject NavigationManager Navigation
+
+<div class="login-container">
+    <span class="logo-section">
+        <img src="images/app_logo.svg" alt="Fairfax logo" class="logo" />
+    </span>
+
+    <div class="welcome-section">
+        <span class="welcome-title">Welcome<br></span>
+        <span class="welcome-text">
+            By signing in you are agreeing<br>
+            our <span class="link">Terms and Privacy Policy.</span>
+        </span>
+    </div>
+
+    <div class="form-section">
+        <label class="input-label">Email</label>
+        <input type="email" class="input-field" placeholder="Please enter your email" />
+
+        <div>
+            <label class="input-label">Password</label>
+            <input type="password" class="input-field" placeholder="Please enter your password" />
+        </div>
+
+        <div class="checkbox-section">
+            <div class="checkbox-group">
+                <input type="checkbox" id="remember" class="checkbox" />
+                <label for="remember" class="checkbox-label">Remember me</label>
+            </div>
+            <span class="forgot-password">Forgot password?</span>
+        </div>
+
+        <button class="login-button" @onclick="HandleLogin">Login</button>
+
+        <div class="divider">
+            <span class="divider-text">or</span>
+        </div>
+
+        <div class="signup-section">
+            <span class="signup-text">Don't have an account? </span>
+            <span class="signup-link" @onclick="NavigateToSignup">Create account</span>
+        </div>
+    </div>
+</div>
+
+@code {
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Add login-page class
+            await JSRuntime.InvokeVoidAsync("eval", "document.body.classList.add('login-page');");
+        }
+    }
+
+
+    protected override async Task OnInitializedAsync()
+    {
+
+    }
+
+    private void NavigateToSignup()
+    {
+        Navigation.NavigateTo("/signup");
+    }
+
+    private void HandleLogin()
+    {
+        // TODO: authentication check lagana hai
+        Navigation.NavigateTo("/home");
+    }
+
+
+    public void Dispose()
+    {
+        _ = JSRuntime.InvokeVoidAsync("eval", "document.body.classList.remove('login-page');");
+    }
+
+}

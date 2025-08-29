@@ -1,0 +1,90 @@
+{
+  "tableBookings": [
+    {
+      "tableNumber": 1,
+      "bookings": [
+        {
+          "id": 1,
+          "customerName": "John Smith",
+          "startHour": 0,
+          "endHour": 3
+        },
+        {
+          "id": 2,
+          "customerName": "Emma White",
+          "startHour": 14,
+          "endHour": 15
+        },
+        {
+          "id": 3,
+          "customerName": "Michael Brown",
+          "startHour": 18,
+          "endHour": 20
+        }
+      ]
+    },
+    {
+      "tableNumber": 2,
+      "bookings": [
+        {
+          "id": 4,
+          "customerName": "Olivia Davis",
+          "startHour": 8,
+          "endHour": 9
+        }
+      ]
+    },
+    {
+      "tableNumber": 3,
+      "bookings": [
+        {
+          "id": 5,
+          "customerName": "William Johnson",
+          "startHour": 10,
+          "endHour": 12
+        },
+        {
+          "id": 6,
+          "customerName": "Sophia Martinez",
+          "startHour": 13,
+          "endHour": 15
+        },
+        {
+          "id": 7,
+          "customerName": "Liam Wilson",
+          "startHour": 16,
+          "endHour": 18
+        },
+        {
+          "id": 8,
+          "customerName": "Mia Taylor",
+          "startHour": 19,
+          "endHour": 20
+        },
+        {
+          "id": 9,
+          "customerName": "Noah Anderson",
+          "startHour": 21,
+          "endHour": 22
+        }
+      ]
+    },
+    {
+      "tableNumber": 4,
+      "bookings": [
+        {
+          "id": 10,
+          "customerName": "Ava Thomas",
+          "startHour": 7,
+          "endHour": 9
+        },
+        {
+          "id": 11,
+          "customerName": "James White",
+          "startHour": 12,
+          "endHour": 14
+        }
+      ]
+    }
+  ]
+}

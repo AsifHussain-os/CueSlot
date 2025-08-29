@@ -1,0 +1,81 @@
+﻿@* Components/BottomNavbar.razor *@
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Routing
+@implements IDisposable
+
+<nav class="bottom-navbar">
+     <a href="/"
+       class="nav-item @(IsActive("/") ? "active" : "")"
+       @onclick="@(() => NavigateToPage("/"))"
+       @onclick:preventDefault="true">
+        <img src="images/home.svg" class="nav-icon" alt="Home" />
+        <span class="nav-text">Home</span>
+     </a>
+
+    <a href="/bookings"
+       class="nav-item @(IsActive("/bookings") ? "active" : "")"
+       @onclick="@(() => NavigateToPage("/bookings"))"
+       @onclick:preventDefault="true">
+        <img src="images/booking.svg" class="nav-icon" alt="Bookings" />
+        <span class="nav-text">Bookings</span>
+    </a>
+
+    <a href="/buy-credits"
+       class="nav-item buy-credits"
+       @onclick="@(() => NavigateToPage("/buy-credits"))"
+       @onclick:preventDefault="true">
+        <img src="images/buy_credit.svg" class="nav-icon" alt="Buy Credits" />
+        <span class="nav-text">Credits</span>
+    </a>
+
+    <a href="/history"
+       class="nav-item @(IsActive("/history") ? "active" : "")"
+       @onclick="@(() => NavigateToPage("/history"))"
+       @onclick:preventDefault="true">
+        <img src="images/history.svg" class="nav-icon" alt="History" />
+        <span class="nav-text">History</span>
+    </a>
+
+    <a href="/profile"
+       class="nav-item @(IsActive("/profile") ? "active" : "")"
+       @onclick="@(() => NavigateToPage("/profile"))"
+       @onclick:preventDefault="true">
+        <img src="images/profile.svg" class="nav-icon" alt="Profile" />
+        <span class="nav-text">Profile</span>
+    </a>
+
+</nav>
+
+@code {
+    [Inject] NavigationManager Navigation { get; set; } = default!;
+
+    private string CurrentPath => Navigation.ToBaseRelativePath(Navigation.Uri);
+
+    private bool IsActive(string href)
+    {
+        var relativePath = href.TrimStart('/');
+        return string.IsNullOrEmpty(relativePath) 
+            ? string.IsNullOrEmpty(CurrentPath) || CurrentPath == "/"
+            : CurrentPath.StartsWith(relativePath, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void NavigateToPage(string uri)
+    {
+        Navigation.NavigateTo(uri);
+    }
+
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+    }
+}

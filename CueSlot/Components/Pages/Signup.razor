@@ -1,0 +1,61 @@
+﻿@page "/signup"
+@inject NavigationManager NavManager
+
+<div class="login-container">
+    <span class="logo-section">
+        <img src="images/app_logo.svg" alt="Fairfax logo" class="logo" />
+    </span>
+
+    <div class="welcome-section">
+        <span class="welcome-title heading">Create Account</span><br>
+        <span class="welcome-text">
+            Enter your details to create an account <br>
+        </span>
+    </div>
+
+    <div class="form-section">
+        <label class="input-label font-medium-14">Email Address</label>
+        <input type="email" class="input-field font-small-12" placeholder="Please enter your email" />
+
+        <div>
+            <label class="input-label ">Username</label>
+            <input type="text" class="input-field font-small-12" placeholder="Please enter your username" />
+        </div>
+
+        <div>
+            <label class="input-label">Password</label>
+            <input type="password" class="input-field" placeholder="Please set your password" />
+        </div>
+
+    
+        <!-- Regular version -->
+        <div class="password-requirements">
+            <div class="password-requirements-title">Password Requirements:</div>
+            <ul class="password-requirements-list">
+                <li class="password-requirement-item">At least 8 characters</li>
+                <li class="password-requirement-item">One number</li>
+                <li class="password-requirement-item">One uppercase letter</li>
+                <li class="password-requirement-item">One special character</li>
+            </ul>
+        </div>
+
+        <button class="login-button" @onclick="HandleSignUp" style="margin-top: 20px;">SignUp</button>
+
+        <div class="signup-section">
+            <span class="signup-text">Already have an account? </span>
+            <span class="signup-link">Login</span>
+        </div>
+    </div>
+
+    <div class="spacer"></div>
+
+</div>
+
+@code {
+
+        void HandleSignUp()
+        {
+            NavManager.NavigateTo("/");
+        }
+}
+

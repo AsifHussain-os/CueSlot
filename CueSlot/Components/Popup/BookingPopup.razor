@@ -1,0 +1,64 @@
+﻿@* BookingPopup.razor *@
+@if (IsVisible)
+{
+    <div class="popup-overlay">
+        <div class="popup" @onclick:stopPropagation="true">
+            <button class="close-btn" @onclick="ClosePopup">
+                <img src="images/close_btn.svg" alt="close">
+            </button>
+            <div class="popup-header">
+                <h3>@TableName - Table @TableNumber</h3>
+                <span class="status @(IsBooked ? "occupied" : "available")">
+                    @(IsBooked ? "Occupied" : "Available")
+                </span>
+            </div>
+            @if (IsBooked)
+            {
+                <div class="popup-row">
+                    <span>Booked by</span>
+                    <span>@BookedBy</span>
+                </div>
+            }
+            <div class="popup-row">
+                <span>Start Time</span>
+                <span>@StartTime</span>
+            </div>
+            <div class="popup-row">
+                <span>End Time</span>
+                <span>@EndTime</span>
+            </div>
+            <div class="popup-row">
+                <span>Credits</span>
+                <span>@CreditsPerHour credits/hr</span>
+            </div>
+            @if (!IsBooked)
+            {
+                <button class="book-now-btn" @onclick="BookNow">Book Now</button>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool IsVisible { get; set; } = false;
+    [Parameter] public int TableNumber { get; set; }
+    [Parameter] public string TableName { get; set; } = "Riley";
+    [Parameter] public bool IsBooked { get; set; }
+    [Parameter] public string BookedBy { get; set; } = "";
+    [Parameter] public string StartTime { get; set; } = "";
+    [Parameter] public string EndTime { get; set; } = "";
+    [Parameter] public int CreditsPerHour { get; set; } = 300;
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public EventCallback OnBookNow { get; set; }
+
+    private async Task ClosePopup()
+    {
+        IsVisible = false;
+        await OnClose.InvokeAsync();
+    }
+
+    private async Task BookNow()
+    {
+        await OnBookNow.InvokeAsync();
+    }
+}
